@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#161b22"/>
+      <stop offset="1" stop-color="#010409"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <!-- dish -->
+  <path d="M 150 350 A 150 150 0 0 1 362 350 Z" fill="#1f2937" stroke="#58a6ff" stroke-width="8" stroke-linejoin="round"/>
+  <!-- dish arm + receiver -->
+  <line x1="256" y1="200" x2="256" y2="150" stroke="#58a6ff" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="256" cy="140" r="18" fill="#58a6ff"/>
+  <!-- signal waves -->
+  <path d="M 130 190 A 170 170 0 0 1 382 190" fill="none" stroke="#58a6ff" stroke-width="10" stroke-linecap="round" stroke-dasharray="1 26"/>
+  <path d="M 92 150 A 230 230 0 0 1 420 150" fill="none" stroke="#79c0ff" stroke-width="10" stroke-linecap="round" stroke-dasharray="1 30" opacity="0.7"/>
+  <!-- base -->
+  <rect x="196" y="350" width="120" height="34" rx="10" fill="#21262d" stroke="#58a6ff" stroke-width="5"/>
+</svg>

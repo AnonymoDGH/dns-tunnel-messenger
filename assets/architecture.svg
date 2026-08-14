@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="400" viewBox="0 0 820 400" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b949e"/>
+    </marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#010409"/>
+    </linearGradient>
+    <linearGradient id="box" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#161b22"/>
+      <stop offset="1" stop-color="#0d1117"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="820" height="400" fill="url(#bg)"/>
+  <text x="410" y="40" fill="#e6edf3" font-size="22" font-weight="700" text-anchor="middle">DNS Tunneling Messenger — Architecture</text>
+
+  <!-- Sender -->
+  <rect x="30" y="130" width="180" height="110" rx="10" fill="url(#box)" stroke="#58a6ff" stroke-width="2"/>
+  <text x="120" y="160" fill="#58a6ff" font-size="15" font-weight="700" text-anchor="middle">sender</text>
+  <text x="120" y="184" fill="#8b949e" font-size="12" text-anchor="middle">"meet at dawn"</text>
+  <text x="120" y="202" fill="#8b949e" font-size="12" text-anchor="middle">base32 + label chunks</text>
+  <text x="120" y="220" fill="#3fb950" font-size="12" text-anchor="middle">wrapped in DNS query</text>
+
+  <!-- Wire -->
+  <rect x="280" y="155" width="260" height="60" rx="10" fill="url(#box)" stroke="#f0883e" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="410" y="182" fill="#f0883e" font-size="13" font-weight="600" text-anchor="middle">UDP · port 53 · plain DNS</text>
+  <text x="410" y="200" fill="#8b949e" font-size="11" text-anchor="middle">J5PU2S3P...t.example.com</text>
+
+  <!-- Listener -->
+  <rect x="610" y="130" width="180" height="110" rx="10" fill="url(#box)" stroke="#3fb950" stroke-width="2"/>
+  <text x="700" y="160" fill="#3fb950" font-size="15" font-weight="700" text-anchor="middle">listener</text>
+  <text x="700" y="184" fill="#8b949e" font-size="12" text-anchor="middle">parses query names</text>
+  <text x="700" y="202" fill="#8b949e" font-size="12" text-anchor="middle">strips the zone</text>
+  <text x="700" y="220" fill="#3fb950" font-size="12" text-anchor="middle">"meet at dawn"</text>
+
+  <!-- Arrows -->
+  <path d="M 210 185 L 280 185" fill="none" stroke="#8b949e" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M 540 185 L 610 185" fill="none" stroke="#8b949e" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Note -->
+  <text x="410" y="330" fill="#8b949e" font-size="11" text-anchor="middle">Works end-to-end on loopback for lab tests; against real DNS your nameserver logs the labels.</text>
+  <text x="410" y="355" fill="#8b949e" font-size="11" text-anchor="middle">Fiction prop for novel research. Use on systems you own.</text>
+</svg>
