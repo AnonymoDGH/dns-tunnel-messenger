@@ -2,7 +2,7 @@
 
 # 🛰️ DNS Tunneling Messenger
 
-<img src="logo.svg" alt="DNS Tunneling Messenger" width="180"/>
+<img src="https://raw.githubusercontent.com/AnonymoDGH/dns-tunnel-messenger/main/logo.svg" alt="DNS Tunneling Messenger" width="180"/>
 
 **Smuggle messages inside DNS queries.**
 
@@ -82,7 +82,7 @@ Terminal A prints:
 
 ## How it works
 
-<img src="assets/architecture.svg" alt="Architecture" width="820"/>
+<img src="https://raw.githubusercontent.com/AnonymoDGH/dns-tunnel-messenger/main/assets/architecture.svg" alt="Architecture" width="820"/>
 
 ## Tests
 
