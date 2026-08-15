@@ -35,6 +35,29 @@ The protocol itself is boring, standard DNS. The payload is in the names.
 - 🧩 Handles long messages (automatic 63-char label slicing)
 - 📦 Zero dependencies — pure Python standard library
 
+### v0.2.0 — protocol hardening & operations toolkit
+
+- 🚦 **Traffic shaping** (`shaping`) — beacon scheduling with jitter
+  profiles (constant / uniform / poisson / bursty), token-bucket rate
+  limiting, and adaptive pacing that backs off on RCODE_REFUSED/SERVFAIL
+  and cautiously recovers on success.
+- 🧱 **Fragmentation strategies** (`fragmentation`) — fixed-size,
+  label-budget-aware (stay under a fraction of the 253-octet name limit),
+  and priority-queue chunking (control frames first), behind a pluggable
+  strategy registry.
+- 💾 **Session persistence** (`persistence`) — save/resume client
+  state (pending messages, acked seqs, counters) to versioned,
+  fingerprint-checked JSON so a restart resumes instead of retransmitting.
+- 🛡️ **Replay protection** (`replay`) — bounded TTL nonce ledger,
+  timestamp-window validation, and a challenge-response handshake riding
+  the existing frame format.
+- 📈 **Benchmarks** (`bench`) — deterministic codec/name/chunker
+  throughput benchmarks plus per-codec capacity planning and zone-length
+  sweeps.
+- 🎲 **Fuzz suite** — seeded random payloads shaken through every layer
+  (codecs, frames, chunking, crypto, packet parser) asserting roundtrip
+  integrity and typed errors, never crashes.
+
 ## Install
 
 ```bash
@@ -79,6 +102,28 @@ Terminal A prints:
 | `dns-tunnel listen [--port] [--zone]` | Decode incoming queries live |
 | `dns-tunnel encode <msg> --zone <z>` | Print the encoded dotted name |
 | `dns-tunnel decode --name <n> [--zone <z>]` | Decode a name back to text |
+| `dns-tunnel bench {codec,name,chunker,capacity,all} [--json]` | CPU benchmarks & capacity |
+| `dns-tunnel capacity [--zone <z>] [--sweep] [--json]` | Per-codec throughput table |
+| `dns-tunnel shape-plan <frames> [--profile <p>] [--rate-limit <qps>]` | Print a shaped send timetable |
+| `dns-tunnel session-save <file> --zone <z>` | Save a client session state file |
+| `dns-tunnel session-load <file> [--json]` | Load & verify a session state file |
+
+### Shaping a transmission
+
+```bash
+dns-tunnel shape-plan 20 --profile bursty --interval 1.0 --rate-limit 5 --verbose
+# profile=bursty interval=1.0s frames=20
+# total=...s effective=... qps  [rate-limited]
+```
+
+### Capacity planning
+
+```bash
+dns-tunnel capacity --zone t.example.com
+#   base32       140 B/name      1400.0 B/s
+#   base64url    170 B/name      1700.0 B/s
+#   hex          111 B/name      1110.0 B/s
+```
 
 ## How it works
 
